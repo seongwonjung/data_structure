@@ -104,7 +104,29 @@ int main()
 ////////////////////////////////////////////////////////////
 int balanced(char *expression)
 {
-/* add your code here */
+	Stack st;
+	st.ll.head = NULL;
+	st.ll.size = 0;
+	while(*expression){
+		// '(' '[' '{' 일 경우에는 바로 push
+		if(*expression == '{' || *expression == '[' || *expression == '('){
+			push(&st, *expression);
+		}
+		else{	// 아닌 경우에는 짝이 맞는지 판단
+			if(isEmptyStack(&st)){
+				return 1;
+			}
+			char cur = pop(&st);	// pop으로 top을 빼내서 현재 문자와 비교 -> 다르다면 return 1
+			if (!((cur == '(' && *expression == ')')||(cur == '[' && *expression == ']')||(cur == '{' && *expression == '}'))){
+				return 1;
+			}
+		}
+		expression = (expression+1);
+	}
+	if(isEmptyStack(&st))
+		return 0;
+	// 스택이 남아있다면 짝이 맞지 않는 경우(여는 괄호가 남아있는 경우)
+	return 1;
 }
 
 ////////////////////////////////////////////////////////////

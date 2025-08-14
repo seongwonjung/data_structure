@@ -104,6 +104,29 @@ int main()
 void alternateMergeLinkedList(LinkedList *ll1, LinkedList *ll2)
 {
     /* add your code here */
+	ListNode* cur = ll1->head;
+	ListNode* pre = NULL;
+
+	ListNode* cur2 = ll2->head;
+	
+	if (cur == NULL || ll2->head == NULL){
+		return;
+	}
+
+	while(cur != NULL && ll2->head != NULL){
+		pre = cur;
+		cur = cur->next;
+		cur2 = ll2->head;
+
+		pre -> next = cur2;
+		ll2->head = cur2->next;
+		cur2->next = cur;
+
+		ll1->size++;
+		ll2->size--;
+	}
+
+	return;
 }
 
 ///////////////////////////////////////////////////////////////////////////////////

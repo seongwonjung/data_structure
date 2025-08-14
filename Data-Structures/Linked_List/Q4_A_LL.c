@@ -86,7 +86,35 @@ int main()
 
 void moveEvenItemsToBack(LinkedList *ll)
 {
-	/* add your code here */
+	if (ll->head == NULL)	return;
+	ListNode* cur = ll->head;
+	ListNode* pre = NULL;
+	ListNode* tail = ll->head;
+	int n = 1;
+	while(tail->next){
+		tail = tail->next;
+		n++;
+	}
+	for (int i = 0; i < n; i++){
+		if(cur->item %2 == 0){
+			ListNode* next = cur->next;
+			if(next == NULL)
+				break;
+			if(pre){
+				pre->next = next;
+			}else{
+				ll->head = next;
+			}
+			tail->next = cur;
+			cur->next = NULL;
+			tail = cur;
+
+			cur = pre ? pre->next : ll->head;
+		}else{
+			pre = cur;
+			cur = cur->next;
+		}
+	}
 }
 
 ///////////////////////////////////////////////////////////////////////////////////

@@ -103,7 +103,14 @@ int main()
 int sumOfOddNodes(BTNode *node)
 
 {
-    /* add your code here */
+    if(!node){
+        return 0;
+    }
+    // 홀수 노드의 합 리턴
+    if (node->item%2 != 0){
+        return node->item + sumOfOddNodes(node->left)+sumOfOddNodes(node->right);
+    }
+    return sumOfOddNodes(node->left)+sumOfOddNodes(node->right);
 }
 
 //////////////////////////////////////////////////////////////////////////////////

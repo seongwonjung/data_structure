@@ -105,7 +105,13 @@ int main()
 
 void mirrorTree(BTNode *node)
 {
-	/* add your code here */
+    // node -> left와 node -> right 를 바꾼다.
+    if (!node)  return;
+    BTNode *temp = node->left;
+    node->left = node->right;
+    node->right = temp;
+    mirrorTree(node->left);
+    mirrorTree(node->right);
 }
 
 //////////////////////////////////////////////////////////////////////////////////

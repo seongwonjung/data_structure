@@ -90,7 +90,23 @@ int main()
 
 int insertSortedLL(LinkedList *ll, int item)
 {
-	/* add your code here */
+	// 빈 리스트 or item이 head보다 작을 경우 맨 앞에 삽입
+	ListNode* cur = ll->head;
+	if(cur == NULL || item < cur->item){
+		insertNode(ll, 0, item);
+		return 0;
+	}
+	int index = 0;
+	while(cur!=NULL && item > cur->item){
+		if(cur->item == item)	// 중복값일 경우 return -1
+			return -1;
+		cur = cur->next;
+		index++;
+	}
+	
+	insertNode(ll, index, item);
+	
+	return index;
 }
 
 ///////////////////////////////////////////////////////////////////////////////////

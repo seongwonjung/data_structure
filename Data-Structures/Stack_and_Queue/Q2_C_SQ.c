@@ -113,12 +113,41 @@ int main()
 
 void createStackFromLinkedList(LinkedList *ll, Stack *s)
 {
-    /* add your code here */
+    removeAllItemsFromStack(s);
+	ListNode *temp = ll->head;
+	while(temp != NULL){
+		push(s, temp->item);
+		temp = temp->next;
+	}
 }
 
 void removeEvenValues(Stack *s)
 {
-	/* add your code here */
+	Stack temp;
+	temp.ll.head = NULL;
+	temp.ll.size = 0;
+	while(!isEmptyStack(s)){
+		int num = pop(s);
+		if(num %2 != 0){
+			push(&temp, num);
+		}
+	}
+	while(!isEmptyStack(&temp)){
+		push(s, pop(&temp));
+	}
+	// int cnt = s->ll.size;
+	// int tmp[s->ll.size];
+	// int index = 0;
+	// for (int i = 0; i < cnt; i++){
+	// 	int num = pop(s);
+	// 	if(num % 2 != 0){
+	// 		tmp[index] = num;
+	// 		index++;
+	// 	}
+	// }
+	// for (int i = index-1; i >= 0; i--){
+	// 	push(s, tmp[i]);
+	// }
 }
 
 //////////////////////////////////////////////////////////////////////////////////

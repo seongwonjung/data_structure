@@ -8,6 +8,7 @@ Purpose: Implementing the required functions for Question 7 */
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <limits.h>
 
 //////////////////////////////////////////////////////////////////////////////////
 
@@ -102,7 +103,12 @@ int main()
 
 int smallestValue(BTNode *node)
 {
-	/* add your code here */
+	// 가장 작은 node 찾기
+    if(!node)   return INT_MAX;
+    int left_item = smallestValue(node->left);
+    int right_item = smallestValue(node->right);
+    int m = (node->item < left_item) ? node->item : left_item;
+    return (m < right_item) ? m : right_item;
 }
 
 //////////////////////////////////////////////////////////////////////////////////

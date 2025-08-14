@@ -112,7 +112,24 @@ int main()
 
 void reverse(Queue *q)
 {
-/* add your code here */
+	// 큐가 비어 있다면 뒤집을 필요 없이 바로 반환
+	if(isEmptyQueue(q))
+		return;
+	
+	// 스택 초기화
+	Stack temp;
+	temp.ll.head = NULL;
+	temp.ll.size = 0;
+
+	// 큐 -> 스택
+	while(!isEmptyQueue(q)){
+		push(&temp, dequeue(q));
+	}
+
+	// 스택 -> 큐
+	while(!isEmptyStack(&temp)){
+		enqueue(q, pop(&temp));
+	}
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////

@@ -89,6 +89,27 @@ int main()
 int moveMaxToFront(ListNode **ptrHead)
 {
     /* add your code here */
+	if(*ptrHead == NULL){
+		return -1;
+	}
+	ListNode* cur = *ptrHead;
+	ListNode* prev = NULL;
+	ListNode* max_ptr = *ptrHead;
+	int max_val = max_ptr->item;
+	while(cur->next != NULL){
+		if(cur->next->item > max_val){
+			max_val = cur->next->item;
+			max_ptr = cur->next;
+			prev = cur;
+		}
+		cur = cur->next;
+	}
+	if(prev == NULL)
+		return -1;
+	prev->next = max_ptr->next;
+	max_ptr->next = *ptrHead;
+	*ptrHead = max_ptr;
+	return 1;
 }
 
 //////////////////////////////////////////////////////////////////////////////////

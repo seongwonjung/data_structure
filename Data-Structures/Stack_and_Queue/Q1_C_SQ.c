@@ -116,12 +116,34 @@ int main()
 
 void createQueueFromLinkedList(LinkedList *ll, Queue *q)
 {
-	/* add your code here */
+	removeAllItemsFromQueue(q);
+	ListNode *temp = ll->head;
+	while(temp != NULL){
+		enqueue(q, temp->item);
+		temp = temp->next;
+	}
 }
 
 void removeOddValues(Queue *q)
 {
-	/* add your code here */
+	// ListNode *temp = q->ll.head;
+	// int index = 0;
+	// while(temp != NULL){
+	// 	if(temp->item %2 != 0){
+	// 		temp = temp->next;
+	// 		removeNode(&(q->ll), index);
+	// 		continue;
+	// 	}
+	// 	temp = temp->next;
+	// 	index++;
+	// }
+	int cnt = q->ll.size;
+	for(int i = 0; i < cnt; i++){
+		int num = dequeue(q);
+		if(num%2 == 0){		// 짝수라면 다시 넣는다.
+			enqueue(q, num);
+		}
+	}
 }
 
 //////////////////////////////////////////////////////////////////////////////////

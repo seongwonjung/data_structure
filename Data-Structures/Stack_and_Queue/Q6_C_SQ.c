@@ -111,7 +111,14 @@ int main()
 
 void removeUntil(Stack *s, int value)
 {
-/* add your code here */
+	// value가 나오기 전까지 전부 pop
+	while(!isEmptyStack(s)){
+		int cur = pop(s);
+		if (cur == value){
+			push(s, cur);
+			break;
+		}
+	}
 }
 
 //////////////////////////////////////////////////////////////////////////////////

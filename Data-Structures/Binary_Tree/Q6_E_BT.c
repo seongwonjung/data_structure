@@ -105,7 +105,13 @@ int main()
 
 void printSmallerValues(BTNode *node, int m)
 {
-	/* add your code here */
+	// m 보다 작은 node들을 출력하기
+    if(!node)   return;
+    if(node->item < m){
+        printf("%d ", node->item);
+    }
+    printSmallerValues(node->left, m);
+    printSmallerValues(node->right, m);
 }
 
 //////////////////////////////////////////////////////////////////////////////////

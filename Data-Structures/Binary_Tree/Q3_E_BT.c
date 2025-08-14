@@ -101,7 +101,13 @@ int main()
 int countOneChildNodes(BTNode *node)
 
 {
-    /* add your code here */
+    // 자식 노드가 한 개 인 노드 개수 세기
+    if(!node)   return 0;
+    if ((node->left&&node->right==NULL) || (node->right&&node->left==NULL)){
+        // 왼쪽만 null 이거나 오른쪽만 null 일 때 +1
+        return countOneChildNodes(node->left)+countOneChildNodes(node->right)+1;
+    }
+    return countOneChildNodes(node->left)+countOneChildNodes(node->right);
 }
 
 ///////////////////////////////////////////////////////////////////////////////////

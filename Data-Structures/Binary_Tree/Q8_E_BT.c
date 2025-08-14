@@ -102,7 +102,14 @@ int main()
 
 int hasGreatGrandchild(BTNode *node)
 {
-	/* add your code here */
+	// 깊이 3이상의 자식 노드가 있는 노드 출력
+    if (!node)  return -1;
+    int left = hasGreatGrandchild(node->left) + 1;
+    int right = hasGreatGrandchild(node->right) + 1;
+    if(left >= 3 || right >= 3){
+        printf("%d ", node->item);
+    }
+    return left > right ? left : right;
 }
 
 //////////////////////////////////////////////////////////////////////////////////

@@ -91,7 +91,26 @@ int main()
 
 void postOrderIterativeS1(BSTNode *root)
 {
-	 /* add your code here */
+	Stack stack;
+	stack.top = NULL;
+	BSTNode *cur = root;
+	BSTNode *prev = NULL;
+	while(cur || !isEmpty(&stack)){
+		while(cur){
+			push(&stack, cur);
+			cur = cur->left;
+		}
+		BSTNode *p = peek(&stack);
+		if(p->right != NULL && prev != p->right){
+			cur = p->right;
+		}
+		else{
+			cur = pop(&stack);
+			printf("%d ", cur->item);
+			prev = cur;
+			cur = NULL;
+		}
+	}
 }
 
 ///////////////////////////////////////////////////////////////////////////////

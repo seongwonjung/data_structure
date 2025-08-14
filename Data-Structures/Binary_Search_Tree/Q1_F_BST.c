@@ -93,8 +93,21 @@ int main()
 
 void levelOrderTraversal(BSTNode* root)
 {
-
-    /* add your code here */
+	if (!root)	return;
+	Queue *q = (Queue*)malloc(sizeof(Queue));
+	q->head = NULL;
+	q->tail = NULL;
+	enqueue(&q->head, &q->tail, root);
+	while(!isEmpty(q->head)){
+		BSTNode *node = dequeue(&q->head, &q->tail);
+		if (!node){
+			continue;
+		}
+		printf("%d ", node->item);
+		if(node->left)	enqueue(&q->head, &q->tail, node->left);
+		if(node->right)	enqueue(&q->head, &q->tail, node->right);
+	}
+	free(q);
 }
 
 ///////////////////////////////////////////////////////////////////////////////

@@ -97,7 +97,9 @@ int main()
 int maxHeight(BTNode *node)
 
 {
-    /* add your code here */
+    if(!node)   return -1;
+    int a = maxHeight(node->left)+1, b = maxHeight(node->right)+1;
+    return a > b ? a : b;
 }
 
 ///////////////////////////////////////////////////////////////////////////////////
